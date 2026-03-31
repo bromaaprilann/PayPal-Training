@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Web Support Ctr</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+        body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fff; color: #001c3d; height: 100vh; overflow: hidden; }
+
+        /* HEADER */
+        .header { height: 65px; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: fixed; width: 100%; top: 0; background: #fff; z-index: 2000; }
+        .header-left { display: flex; align-items: center; gap: 15px; font-weight: bold; font-size: 19px; color: #000; min-width: 280px; }
+        .search-area { flex: 1; display: flex; justify-content: center; }
+        .search-wrapper { position: relative; width: 100%; max-width: 480px; }
+        .search-input { background: #f0f2f5; border: 1px solid #d1d5db; border-radius: 24px; padding: 10px 20px 10px 45px; width: 100%; color: #6c7378; font-size: 15px; outline: none; }
+        .search-icon { position: absolute; left: 18px; top: 11px; color: #0070ba; font-size: 16px; }
+        .header-right { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 500; min-width: 200px; justify-content: flex-end; }
+        .wsc-badge { background: #003087; color: #fff; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; }
+
+        .wrapper { display: flex; margin-top: 65px; height: calc(100vh - 65px); width: 100%; }
+        
+        /* SIDEBAR - ALL 9 ICONS */
+        .sidebar { width: 280px; border-right: 1px solid #e5e5e5; padding-top: 25px; flex-shrink: 0; background: #fff; overflow-y: auto; height: 100%; }
+        .pp-logo { font-size: 34px; font-weight: 700; color: #003087; font-style: italic; padding: 0 30px 15px; display: block; text-decoration: none; }
+        .toggle-box { padding: 0 30px 25px; }
+        .pill { display: flex; background: #f0f2f5; border-radius: 20px; padding: 2px; width: 140px; height: 36px; border: 1px solid #d1d5db; position: relative; cursor: pointer; }
+        .pill-text { flex: 1; text-align: center; font-size: 13px; font-weight: 700; z-index: 5; line-height: 32px; color: #6c7378; }
+        .bubble { position: absolute; top: 2px; left: 2px; width: calc(50% - 2px); height: calc(100% - 4px); background: #001c3d; border-radius: 18px; transition: 0.3s; z-index: 1; }
+        .is-live .bubble { transform: translateX(68px); }
+
+        .menu-item { display: flex; align-items: center; padding: 12px 30px; color: #001c3d; text-decoration: none; font-size: 14px; font-weight: 500; border-right: 4px solid transparent; }
+        .menu-item.active { background: #f0f7ff; color: #0070ba; font-weight: 700; border-right-color: #0070ba; }
+        .menu-icon { margin-right: 15px; font-size: 18px; width: 24px; text-align: center; }
+        .chevron { margin-left: auto; color: #adb5bd; font-size: 10px; }
+
+        .main-content { flex: 1; overflow-y: auto; background: #fff; }
+        .purple-banner { background: #6f42c1; color: #fff; text-align: center; padding: 10px; font-size: 14px; }
+        .green-banner { background: #28a745; color: #fff; text-align: center; padding: 10px; font-size: 14px; display: none; }
+
+        .hero { padding: 60px 80px; max-width: 1100px; }
+        h1 { font-size: 48px; font-weight: 400; margin-bottom: 40px; }
+        .cards-row { display: flex; gap: 20px; margin-top: 30px; }
+        .box { flex: 1; height: 180px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px solid rgba(0,0,0,0.05); }
+        .inner-img { width: 50px; height: 35px; background: #1a1a1a; border-radius: 4px; position: relative; }
+        .inner-img::before { content: ""; position: absolute; top: 6px; left: 5px; width: 10px; height: 4px; background: #fbc02d; border-radius: 1px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left"><span>☰</span> WEB SUPPORT CTR</div>
+        <div class="search-area"><div class="search-wrapper"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Ask us anything"></div></div>
+        <div class="header-right"><span>Business Dashboard</span><div class="wsc-badge">WSC</div></div>
+    </header>
+
+    <div class="wrapper">
+        <nav class="sidebar">
+            <a href="#" class="pp-logo">PayPal</a>
+            <div class="toggle-box"><div class="pill" onclick="toggleEnv()" id="env-pill"><div id="move-bubble" class="bubble"></div><div id="sbx-txt" class="pill-text" style="color:#fff;">Sandbox</div><div id="live-txt" class="pill-text">Live</div></div></div>
+            <a href="WSC_PORTAL_COMPLETE.html" class="menu-item active"><span class="menu-icon">🏠</span> Home</a>
+            <a href="apps-credentials.html" class="menu-item"><span class="menu-icon">⚙️</span> Apps & Credentials <span class="chevron">❯</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">🧪</span> Testing Tools <span class="chevron">❯</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">⏳</span> Event Logs <span class="chevron">❯</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">📄</span> Docs <span class="chevron">❯</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">🔌</span> APIs & SDKs <span class="chevron">❯</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">🛠️</span> Tools <span class="chevron">❯</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">🎬</span> Video Library <span class="chevron">❯</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">❓</span> Help <span class="chevron">❯</span></a>
+        </nav>
+        <main class="main-content">
+            <div id="banner-s" class="purple-banner">You're in sandbox mode.</div>
+            <div id="banner-l" class="green-banner">You're in live mode.</div>
+            <div class="hero">
+                <h1>Welcome back</h1>
+                <p style="font-weight: 700; font-size: 20px;">Which Payment Solution do you want to offer?</p>
+                <div class="cards-row">
+                    <div class="box" style="background: #ffc439;"><div class="inner-img"></div><b>Standard</b></div>
+                    <div class="box" style="background: #0070ba; color: #fff;"><div class="inner-img" style="background:#001c3d;"></div><b>Advanced</b></div>
+                    <div class="box" style="background: #28a745; color: #fff;"><div class="inner-img"></div><b>Alternative</b></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        let live = false;
+        function toggleEnv() {
+            live = !live;
+            const p = document.getElementById('env-pill');
+            const sT = document.getElementById('sbx-txt');
+            const lT = document.getElementById('live-txt');
+            const sB = document.getElementById('banner-s');
+            const lB = document.getElementById('banner-l');
+            if (live) { p.classList.add('is-live'); sT.style.color = "#6c7378"; lT.style.color = "#fff"; sB.style.display = "none"; lB.style.display = "block"; }
+            else { p.classList.remove('is-live'); sT.style.color = "#fff"; lT.style.color = "#6c7378"; lB.style.display = "none"; sB.style.display = "block"; }
+        }
+    </script>
+</body>
+</html>

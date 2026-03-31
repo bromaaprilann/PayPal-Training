@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Website - Apple Pay</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+        body, html { height: 100vh; width: 100vw; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fff; display: flex; justify-content: center; }
+        .modal-view { width: 600px; padding: 40px; position: relative; text-align: left; margin-top: 20px; }
+        .close-btn { position: absolute; top: 10px; right: 0px; font-size: 28px; color: #0070ba; text-decoration: none; border: 1px solid #d1d5db; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+        .logo-center { text-align: center; margin-bottom: 20px; }
+        h1 { font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 30px; color: #000; }
+        p.intro { font-size: 14px; color: #3c4043; line-height: 1.5; margin-bottom: 30px; }
+        .step-title { font-weight: bold; font-size: 15px; margin-bottom: 8px; color: #000; }
+        .step-desc { font-size: 14px; color: #3c4043; margin-bottom: 15px; line-height: 1.4; }
+        .input-box { width: 100%; padding: 15px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 15px; margin-bottom: 30px; outline: none; }
+        .download-box { background: #f0f7ff; padding: 15px; border-radius: 4px; display: flex; align-items: center; gap: 12px; margin-bottom: 30px; text-decoration: none; cursor: pointer; }
+        .download-link { color: #0070ba; text-decoration: none; font-weight: bold; font-size: 14px; }
+        #folderTip { background: #e6f4ea; color: #1e7e34; padding: 12px; border-radius: 4px; font-size: 13px; font-weight: bold; margin-bottom: 25px; border: 1px solid #c3e6cb; }
+        .code-display { background: #f8f9fa; padding: 15px; border-radius: 4px; font-size: 13px; color: #6c7378; margin-bottom: 40px; word-break: break-all; border: 1px solid #eee; }
+        .btn-register { background: #000; color: #fff; width: 100%; padding: 16px; border-radius: 30px; border: none; font-weight: bold; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="modal-view">
+        <a href="apple-pay-manage.html" class="close-btn">×</a>
+        <div class="logo-center"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" width="28"></div>
+        <h1>Register your website with Apple Pay</h1>
+        <p class="intro">Get your website ready to accept Apple Pay in three steps.</p>
+
+        <div class="step-title">1. Add your website</div>
+        <input type="text" id="domainInput" class="input-box" value="domain.com">
+
+        <div class="step-title">2. Get your domain association file</div>
+        <a href="data:text/plain;charset=utf-8,content" download="apple-developer-merchantid-domain-association" class="download-box" onclick="showFolderTip()">
+            <span>📄</span> <span class="download-link">apple-developer-merchantid-domain-association</span>
+        </a>
+        <div id="folderTip" style="display:none;">✓ Downloaded! Please move to your "Mock PayPal Training Simulation" folder.</div>
+
+        <div class="step-title">3. Host your domain association file</div>
+        <div class="code-display" id="codePath">https://domain.com/.well-known/...</div>
+
+        <button class="btn-register" onclick="saveAndRegister()">Register Domain</button>
+    </div>
+
+    <script>
+        function showFolderTip() { document.getElementById('folderTip').style.display = 'block'; }
+
+        function saveAndRegister() {
+            const domainValue = document.getElementById('domainInput').value;
+            // SAVE TO MEMORY
+            sessionStorage.setItem('registeredDomain', domainValue);
+            location.href = 'apple-pay-success.html';
+        }
+
+        window.onload = function() {
+            const savedName = sessionStorage.getItem('customAppName');
+            if (savedName) {
+                const cleanName = savedName.toLowerCase().replace(/\s+/g, '') + ".com";
+                document.getElementById('domainInput').value = cleanName;
+                document.getElementById('codePath').innerText = `https://${cleanName}/.well-known/apple-developer-merchantid-domain-association`;
+            }
+        };
+    </script>
+</body>
+</html>

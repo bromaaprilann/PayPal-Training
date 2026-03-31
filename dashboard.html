@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - PayPal</title>
+    <style>
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; margin: 0; display: flex; background-color: #fff; color: #2c2e2f; overflow-x: hidden; }
+
+        /* Sidebar Navigation */
+        .sidebar { width: 250px; height: 100vh; border-right: 1px solid #eeeeee; padding: 28px 0; position: fixed; background: #fff; z-index: 100; }
+        .logo-section { padding: 0 24px; margin-bottom: 22px; }
+        .logo-text { font-size: 32px; font-weight: 700; letter-spacing: -1.5px; color: #000; }
+        
+        .btn-create { margin: 0 24px 32px; background: #000; color: #fff; border: none; padding: 8px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+        
+        .nav-item { padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: #6c7378; font-size: 14px; text-decoration: none; }
+        .nav-item.active { background: #e8f1ff; color: #003087; font-weight: 700; border-radius: 0 24px 24px 0; width: 92%; }
+
+        /* Main Content Area */
+        .main { margin-left: 250px; flex: 1; padding: 28px 56px; position: relative; }
+        
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+        .biz-title { font-size: 22px; font-weight: 500; }
+
+        /* Header Icons & WSC Badge */
+        .header-tools { display: flex; align-items: center; gap: 24px; position: relative; }
+        .user-badge { width: 36px; height: 36px; background: #003087; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+        /* Dropdown Menu */
+        .profile-dropdown { position: absolute; top: 50px; right: 0; width: 280px; background: white; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid #f0f0f0; display: none; z-index: 1000; padding: 0; overflow: hidden; }
+        .profile-dropdown.show { display: block; }
+
+        /* Balance & Currency (USD) */
+        .balance-val { font-size: 72px; font-weight: 500; margin: 0; letter-spacing: -2.5px; }
+        .currency-tag { font-size: 28px; font-weight: 400; margin-left: 6px; color: #2c2e2f; }
+        .btn-manage { background: #fff; border: 1px solid #d1d1d1; padding: 8px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; margin-top: 15px; font-size: 14px; }
+
+        /* Quick Access Icons */
+        .qa-grid { display: flex; gap: 40px; margin: 20px 0 60px; }
+        .qa-item { text-align: center; cursor: pointer; width: 75px; }
+        .qa-icon { width: 44px; height: 44px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; border: 1px solid #eee; border-radius: 8px; font-size: 20px; background: #fff; }
+        .qa-label { font-size: 11px; color: #2c2e2f; font-weight: 500; }
+
+        /* Business Performance Grid */
+        .perf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+        .perf-card { border: 1px solid #eee; border-radius: 12px; padding: 20px; background: #fff; }
+        .perf-label { font-size: 12px; font-weight: 700; margin-bottom: 10px; color: #2c2e2f; }
+        .perf-value { font-size: 22px; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-section"><span class="logo-text">PayPal</span></div>
+        <button class="btn-create"><span>+</span> Create</button>
+        <a href="dashboard.html" class="nav-item active"><span>🏠 Home</span></a>
+        <div class="nav-item"><span>📊 Activity</span> <span>❯</span></div>
+        <div class="nav-item"><span>💰 Pay & Get Paid</span> <span>❯</span></div>
+        
+        <a href="business-info.html" class="nav-item"><span>💼 Business information</span></a>
+        
+        <div class="nav-item"><span>⚙️ Business Tools</span></div>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <div class="biz-title">Web Support Ctr</div>
+            <div class="header-tools">
+                <span style="cursor: pointer;">&lt;/&gt;</span>
+                <span style="position:relative; cursor: pointer;">🔔<span style="position:absolute; top:-5px; right:-5px; background:#d93025; color:white; font-size:8px; padding:1px 4px; border-radius:10px;">1</span></span>
+                
+                <div class="user-badge" id="wscBtn">WSC</div>
+                
+                <div class="profile-dropdown" id="profileMenu">
+                    <div style="background:#f8f9fb; padding:20px; display:flex; align-items:center; gap:12px; border-bottom:1px solid #eee;">
+                        <div class="user-badge" style="width:44px; height:44px; font-size:14px;">WSC</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 15px;">Web Support Ctr</div>
+                            <div style="font-size: 11px; color: #6c7378;">websupport@gmail.com</div>
+                        </div>
+                    </div>
+                    <div style="padding:16px 20px;">
+                        <div style="display:flex; gap:10px; margin-bottom:16px;">
+                            <div style="flex:1; border:1px solid #0070ba; color:#0070ba; padding:8px 4px; border-radius:20px; text-align:center; font-size:11px; font-weight:700; cursor: pointer;">Profile Settings</div>
+                            <a href="account-settings.html" style="flex:1; border:1px solid #0070ba; color:#0070ba; padding:8px 4px; border-radius:20px; text-align:center; font-size:11px; font-weight:700; text-decoration:none;">Account Settings</a>
+                        </div>
+                        <div style="font-size: 14px; color: #2c2e2f; display: flex; flex-direction: column; gap: 15px;">
+                            <div style="cursor: pointer;">Message Centre (0)</div>
+                            <div style="cursor: pointer;">Help</div>
+                            <hr style="border: 0; border-top: 1px solid #eee; margin: 5px 0;">
+                            <div style="cursor: pointer; font-weight: 500;">[→ Log out</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="balance-container">
+            <h1 class="balance-val">$0.00 <span class="currency-tag">USD*</span></h1>
+            <p style="color: #6c7378; font-size: 14px; margin: 8px 0 0;">Available balance</p>
+            <button class="btn-manage">Manage money ⌵</button>
+        </div>
+
+        <div style="font-weight:700; font-size:14px; margin-top:40px;">Quick Access <span style="font-weight:400; margin-left:8px; cursor:pointer;">✎</span></div>
+        <div class="qa-grid">
+            <div class="qa-item"><div class="qa-icon">💼</div><div class="qa-label">Business Tools</div></div>
+            <div class="qa-item"><div class="qa-icon">📄</div><div class="qa-label">Invoicing</div></div>
+            <div class="qa-item"><div class="qa-icon">📥</div><div class="qa-label">Request money</div></div>
+            <div class="qa-item"><div class="qa-icon">📤</div><div class="qa-label">Send money</div></div>
+            <div class="qa-item"><div class="qa-icon">🔗</div><div class="qa-label">PayPal.Me</div></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px;">
+            <span>Business Performance</span>
+            <span style="color:#0070ba; font-weight:400; cursor:pointer;">View more</span>
+        </div>
+        <div class="perf-grid">
+            <div class="perf-card"><div class="perf-label">Total sales volume</div><div class="perf-value">$0.00</div></div>
+            <div class="perf-card"><div class="perf-label">Average order value</div><div class="perf-value">$0.00</div></div>
+            <div class="perf-card"><div class="perf-label">Total customers</div><div class="perf-value">0</div></div>
+            <div class="perf-card"><div class="perf-label">Total sales count</div><div class="perf-value">0</div></div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('wscBtn');
+        const menu = document.getElementById('profileMenu');
+
+        btn.onclick = (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('show');
+        };
+
+        window.onclick = (e) => {
+            if (!menu.contains(e.target) && e.target !== btn) {
+                menu.classList.remove('show');
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Success - Apple Pay</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+        body, html { height: 100vh; width: 100vw; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fff; display: flex; justify-content: center; align-items: center; }
+        .modal-view { width: 500px; text-align: center; padding: 40px; position: relative; }
+        .close-x { position: absolute; top: 0; right: 0; font-size: 24px; color: #ccc; cursor: pointer; text-decoration: none; }
+        .success-icon { width: 100px; height: 100px; border: 4px solid #63d1a6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; color: #63d1a6; font-size: 60px; }
+        h1 { font-size: 24px; font-weight: 700; margin-bottom: 15px; color: #000; }
+        p { font-size: 15px; color: #000; margin-bottom: 40px; line-height: 1.4; }
+        .btn-done { background: #000; color: #fff; width: 100%; padding: 16px; border-radius: 30px; border: none; font-weight: bold; font-size: 16px; cursor: pointer; margin-bottom: 20px; }
+        .link-another { color: #0070ba; text-decoration: none; font-weight: bold; font-size: 14px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="modal-view">
+        <a href="apple-pay-manage.html" class="close-x">×</a>
+        <div style="margin-bottom: 20px;"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" width="24"></div>
+        <div class="success-icon">✓</div>
+        <h1>Your website is registered with Apple Pay!</h1>
+        <p>Now you can offer Apple Pay as a payment method on your website.</p>
+        <button class="btn-done" onclick="location.href='apple-pay-manage.html'">Done</button>
+        <a href="apple-pay-register.html" class="link-another">Add another domain</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings - Web Support Ctr</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+        body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fff; color: #2c2e2f; display: flex; flex-direction: column; }
+
+        /* TOP NAVIGATION */
+        .top-nav { position: fixed; top: 0; width: 100%; height: 60px; background: #fff; border-bottom: 1px solid #f2f2f2; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 2000; }
+        
+        /* THE THREE LINES (HAMBURGER) + LOGO */
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .hamburger { display: flex; flex-direction: column; gap: 4px; cursor: pointer; width: 20px; }
+        .hamburger span { display: block; width: 100%; height: 2px; background-color: #6c7378; border-radius: 2px; }
+        .logo-text { font-weight: 700; font-size: 17px; color: #2c2e2f; }
+
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .badge { width: 32px; height: 32px; background: #003087; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; }
+
+        /* LAYOUT WRAPPER */
+        .wrapper { display: flex; margin-top: 60px; min-height: calc(100vh - 60px); }
+
+        /* SIDEBAR */
+        .sidebar { width: 300px; background: #fff; border-right: 1px solid #f2f2f2; padding: 30px 0; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
+        .sidebar h1 { font-size: 22px; font-weight: 400; padding: 0 25px 15px; }
+        
+        .search-container { padding: 0 25px 25px; position: relative; }
+        .search-box { width: 100%; padding: 12px 12px 12px 35px; border: 1px solid #d1d1d1; border-radius: 4px; font-size: 14px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>') no-repeat 10px center; }
+
+        .menu-label { font-size: 11px; font-weight: 700; color: #6c7378; text-transform: uppercase; padding: 20px 25px 8px; letter-spacing: 0.5px; }
+        .menu-item { display: block; padding: 12px 25px; color: #2c2e2f; text-decoration: none; font-size: 14px; border-left: 5px solid transparent; }
+        .menu-item.active { background: #f5f7fa; color: #0070ba; font-weight: 700; border-left-color: #0070ba; }
+
+        /* MAIN CONTENT AREA */
+        .main-content { flex: 1; padding: 40px 60px; max-width: 1100px; }
+        .sub-nav-text { font-size: 12px; color: #6c7378; text-align: right; margin-bottom: 25px; }
+        .page-header { font-size: 24px; font-weight: 400; margin-bottom: 30px; }
+        
+        /* SETTINGS TABLE */
+        .settings-list { border-top: 1px solid #f2f2f2; }
+        .row { display: grid; grid-template-columns: 240px 1fr 100px; padding: 25px 0; border-bottom: 1px solid #f2f2f2; align-items: center; }
+        .row-label { font-weight: 700; font-size: 15px; }
+        .row-desc { font-size: 14px; color: #6c7378; padding-right: 20px; line-height: 1.4; }
+        .row-action { color: #0070ba; font-weight: 700; text-decoration: none; text-align: right; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="logo-section">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo-text">Web Support Ctr</div>
+        </div>
+        <div class="nav-right">
+            <a href="WSC_PORTAL_COMPLETE.html" class="dev-icon" style="text-decoration: none;">&lt;/&gt;</a>
+            <span class="bell-icon" style="position:relative; cursor:pointer;">🔔<i class="notif-badge">5</i></span>
+            <div class="badge">WSC</div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <nav class="sidebar">
+    <h1>Account Settings</h1>
+    
+    <div class="search-container">
+        <input type="text" class="search-box" placeholder="Enter Search">
+    </div>
+
+    <p class="menu-label">ACCOUNT & SECURITY</p>
+    <a href="account-settings.html" class="menu-item active">Account access</a>
+    <a href="#" class="menu-item">Account preferences</a>
+    <a href="#" class="menu-item">Dispute preferences</a>
+    <a href="#" class="menu-item">Payment preferences</a>
+
+    <p class="menu-label">BUSINESS PROFILE</p>
+    <a href="business-info.html" class="menu-item">Business information</a>
+    <a href="#" class="menu-item">Account owner information</a>
+    <a href="money-banks.html" class="menu-item">Money, banks and cards</a>
+    <a href="#" class="menu-item">Notifications</a>
+
+    <p class="menu-label">PRODUCTS & SERVICES</p>
+    <a href="#" class="menu-item">Website payments</a>
+    <a href="#" class="menu-item">Invoicing</a>
+    <a href="#" class="menu-item">Shipping</a>
+    <a href="#" class="menu-item">Payment methods</a>
+    <a href="#" class="menu-item">Pay Later</a>
+</nav>
+
+        <main class="main-content">
+            <p class="sub-nav-text">We've updated your Profile and Settings experience. <a href="#" style="color:#0070ba; text-decoration:none;">Let us know what you think</a></p>
+            <h2 class="page-header">Account access</h2>
+            
+            <div class="settings-list">
+                <div class="row">
+                    <div class="row-label">Log in with PayPal</div>
+                    <div class="row-desc">Websites where you've logged in with PayPal.</div>
+                    <a href="#" class="row-action">Change</a>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">API access</div>
+                    <div class="row-desc">Manage API credentials to integrate your PayPal account with your online store or shopping cart.</div>
+                    <a href="#" class="row-action">Update</a>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">Manage Users</div>
+                    <div class="row-desc">Manage secondary users who can access your account.</div>
+                    <a href="#" class="row-action">Update</a>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">Secure FTP</div>
+                    <div class="row-desc">Secure FTP</div>
+                    <a href="#" class="row-action">Update</a>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">Limits</div>
+                    <div class="row-desc">Limits on your account.</div>
+                    <a href="#" class="row-action">View</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>App Details - Web Support Ctr</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+        body, html { height: 100vh; width: 100vw; overflow: hidden; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fff; display: flex; flex-direction: column; }
+
+        /* HEADER */
+        .header { height: 65px; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 2000; flex-shrink: 0; background: #fff; }
+        .header-left { font-weight: bold; font-size: 19px; width: 280px; }
+        .search-area { flex: 1; display: flex; justify-content: center; }
+        .search-input { background: #f0f2f5; border: 1px solid #d1d5db; border-radius: 24px; padding: 10px 45px; width: 400px; outline: none; }
+        .header-right { width: 280px; display: flex; justify-content: flex-end; align-items: center; gap: 15px; font-size: 14px; }
+        .wsc-badge { background: #003087; color: #fff; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; }
+
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; border-right: 1px solid #e5e5e5; padding-top: 20px; flex-shrink: 0; overflow-y: auto; background: #fff; }
+        .pp-logo { font-size: 34px; font-weight: 700; color: #003087; font-style: italic; padding: 0 30px 10px; display: block; text-decoration: none; }
+        .toggle-box { padding: 0 30px 20px; }
+        .pill { display: flex; background: #f0f2f5; border-radius: 20px; padding: 2px; width: 140px; height: 36px; border: 1px solid #d1d5db; position: relative; }
+        .bubble { position: absolute; top: 2px; right: 2px; width: calc(50% - 2px); height: calc(100% - 4px); background: #001c3d; border-radius: 18px; }
+        .pill-text { flex: 1; text-align: center; font-size: 13px; font-weight: 700; line-height: 32px; z-index: 5; color: #6c7378; }
+        .pill-text.active { color: #fff; }
+
+        .menu-item { display: flex; align-items: center; padding: 14px 30px; color: #001c3d; text-decoration: none; font-size: 15px; }
+        .menu-item.active { background: #f0f7ff; color: #0070ba; font-weight: 700; border-right: 4px solid #0070ba; }
+        .menu-icon { margin-right: 15px; font-size: 18px; width: 25px; text-align: center; }
+
+        /* CONTENT AREA */
+        .content { flex: 1; overflow-y: auto; padding: 40px 60px; background: #fff; position: relative; }
+        .breadcrumb { display: flex; align-items: center; gap: 8px; color: #0070ba; text-decoration: none; font-size: 14px; font-weight: bold; margin-bottom: 25px; }
+        h1 { font-size: 42px; font-weight: 500; margin-bottom: 20px; color: #000; }
+        h2 { font-size: 24px; font-weight: 500; margin: 45px 0 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .sub-link { font-size: 14px; color: #0070ba; text-decoration: none; font-weight: bold; }
+
+        .alert-yellow { background: #ffbc00; color: #000; padding: 15px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; margin-bottom: 30px; }
+        .alert-gray { background: #f0f2f5; color: #3c4043; padding: 15px 20px; border-radius: 8px; font-size: 14px; margin-bottom: 40px; }
+
+        /* DATA ROWS */
+        .cred-row { display: flex; padding: 22px 0; border-bottom: 1px solid #f8f9fa; align-items: center; }
+        .cred-label { width: 200px; color: #6c7378; font-weight: 500; font-size: 15px; flex-shrink: 0; }
+        .cred-value-box { flex: 1; display: flex; align-items: center; }
+        .cred-text { color: #000; font-size: 15px; word-break: break-all; }
+        .icon-btn-group { display: flex; gap: 15px; margin-left: 20px; color: #6c7378; font-size: 20px; flex-shrink: 0; }
+        .icon-btn { cursor: pointer; }
+
+        /* FEATURES SECTION */
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 20px; }
+        .feature-item { margin-bottom: 25px; display: flex; align-items: flex-start; gap: 15px; position: relative; }
+        .feature-item input { margin-top: 4px; width: 20px; height: 20px; cursor: pointer; accent-color: #0070ba; }
+        .feature-title { font-weight: bold; font-size: 15px; color: #000; margin-bottom: 4px; }
+        .feature-desc { font-size: 13px; color: #6c7378; line-height: 1.5; }
+        .blue-line { position: absolute; left: -25px; top: 35px; bottom: -20px; width: 2px; background: #0070ba; }
+        .manage-link { font-size: 13px; color: #0070ba; text-decoration: none; font-weight: bold; }
+        
+        .bottom-spacer { height: 180px; width: 100%; }
+
+        /* COOKIE BANNER */
+        .cookie-banner { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #f8f9fa; border: 1px solid #ddd; padding: 15px 25px; border-radius: 50px; display: flex; align-items: center; gap: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 85%; z-index: 5000; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left"><span>☰</span> WEB SUPPORT CTR</div>
+        <div class="search-area"><input type="text" class="search-input" placeholder="🔍 Ask us anything"></div>
+        <div class="header-right">Business Dashboard <div class="wsc-badge">WSC</div></div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <a href="#" class="pp-logo">PayPal</a>
+            <div class="toggle-box"><div class="pill"><div class="pill-text">Sandbox</div><div class="bubble"></div><div class="pill-text active">Live</div></div></div>
+            <a href="#" class="menu-item"><span class="menu-icon">🏠</span> Home</a>
+            <a href="#" class="menu-item active"><span class="menu-icon">⚙️</span> Apps & Credentials</a>
+            <a href="#" class="menu-item"><span class="menu-icon">🧪</span> Testing Tools</a>
+            <a href="#" class="menu-item"><span class="menu-icon">⏳</span> Event Logs</a>
+            <a href="#" class="menu-item"><span class="menu-icon">📄</span> Docs</a>
+            <a href="#" class="menu-item"><span class="menu-icon">🔌</span> APIs & SDKs</a>
+        </nav>
+
+        <main class="content">
+            <a href="apps-credentials.html" class="breadcrumb">← Back</a>
+            <h1 id="topName">Diamond Club Dog</h1>
+
+            <div class="alert-yellow">ⓘ Note that not all features are available for live transactions...</div>
+            
+            <h2>API credentials</h2>
+            <div class="alert-gray">ⓘ Important: Keep your app secure!...</div>
+
+            <div class="cred-row"><div class="cred-label">Display App Name</div><div class="cred-value-box"><span class="cred-text" id="displayName">Diamond Club Dog</span><div class="icon-btn-group"><span class="icon-btn">✏️</span></div></div></div>
+            <div class="cred-row"><div class="cred-label">Client ID</div><div class="cred-value-box"><span class="cred-text" id="clientIdText">AfY2TRxc16yLk7935XDKjBAGgpyTcPToFY4M9eQv...</span><div class="icon-btn-group"><span class="icon-btn" onclick="copyToClipboard('clientIdText')">❐</span></div></div></div>
+            <div class="cred-row"><div class="cred-label">Secret key 1</div><div class="cred-value-box"><span class="cred-text" id="secretKeyDisplay">••••••••••••••••••••••••••••••••</span><div class="icon-btn-group"><span class="icon-btn" onclick="toggleSecret()">👁️</span><span class="icon-btn" onclick="copyToClipboard('hiddenSecretValue')">❐</span><span class="icon-btn">⋮</span></div></div></div>
+            <span id="hiddenSecretValue" style="display:none;">EM7X_vQp9zL2K4mN8rJ5tW3bS6hG1xY4aV0c_EXAMPLE_SECRET_KEY</span>
+
+            <h2>Live PayPal account <a href="#" class="sub-link">Business Account Settings</a></h2>
+            <div class="cred-row"><div class="cred-label">Primary Email</div><div class="cred-value-box"><span class="cred-text" id="liveAccountEmail">newterrapatio@gmail.com</span><div class="icon-btn-group"><span class="icon-btn">❐</span></div></div></div>
+
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div>
+                    <div class="feature-title" style="margin-bottom:20px;">Payment methods</div>
+                    <div class="feature-item">
+                        <div style="font-size: 18px; margin-top:2px;">⦿</div>
+                        <div>
+                            <div class="feature-title">Expanded checkout</div>
+                            <div class="feature-desc">Accept 3D Secure payments and present credit and debit card fields using your site's branding.</div>
+                        </div>
+                        <div class="blue-line"></div>
+                    </div>
+                    <div class="feature-item">
+                        <input type="checkbox" checked>
+                        <div>
+                            <div class="feature-title">Advanced Credit and Debit Card Payments</div>
+                            <div class="feature-desc">PayPal payment buttons plus customized card fields.</div>
+                        </div>
+                        <div class="blue-line"></div>
+                    </div>
+                    <div class="feature-item">
+                        <input type="checkbox" checked>
+                        <div>
+                            <div class="feature-title">Apple Pay</div>
+                            <div class="feature-desc">Enable customers to pay with Apple Pay in iOS apps and Safari.</div>
+                            <a href="apple-pay-manage.html" class="manage-link">Manage ↗</a>
+                        </div>
+                        <div class="blue-line"></div>
+                    </div>
+                    <div class="feature-item">
+                        <input type="checkbox" checked>
+                        <div>
+                            <div class="feature-title">Google Pay</div>
+                            <div class="feature-desc">Let customers pay using their Google accounts.</div>
+                            <a href="#" class="manage-link">Manage ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="feature-title" style="margin-bottom:20px;">Add-on services</div>
+                    <div class="feature-item">
+                        <input type="checkbox" checked>
+                        <div>
+                            <div class="feature-title">Customer disputes</div>
+                            <div class="feature-desc">View, provide evidence, and appeal disputes.</div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <input type="checkbox">
+                        <div>
+                            <div class="feature-title">Log in with PayPal</div>
+                            <div class="feature-desc">Let customers log in with their PayPal logins. <a href="#" class="manage-link">Manage</a></div>
+                        </div>
+                    </div>
+
+                    <div class="feature-title" style="margin-top:40px; margin-bottom:20px;">PayPal SDKs</div>
+                    <div class="feature-item">
+                        <input type="checkbox" checked>
+                        <div>
+                            <div class="feature-title">JavaScript SDK v6</div>
+                            <div class="feature-desc">Add support for PayPal, card payments & other APMs for your website.</div>
+                            <a href="#" class="manage-link">JavaScript SDK v6 ↗</a>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <input type="checkbox" checked>
+                        <div>
+                            <div class="feature-title">Mobile SDKs</div>
+                            <div class="feature-desc">Add support for PayPal, credit, or debit card payments to your mobile apps.</div>
+                            <a href="#" class="manage-link">Mobile SDKs ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-spacer"></div>
+        </main>
+    </div>
+
+    <div class="cookie-banner">
+        <div style="font-size: 13px; color: #3c4043; flex: 1;">We currently use cookies... <a href="#" style="color:#0070ba;">Manage cookies.</a></div>
+        <button style="background:#fff; border:1px solid #d1d5db; padding:8px 20px; border-radius:20px; cursor:pointer; font-weight:bold;">Yes, I accept</button>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const savedName = sessionStorage.getItem('customAppName');
+            if (savedName) { 
+                document.getElementById('topName').innerText = savedName; 
+                document.getElementById('displayName').innerText = savedName;
+                // Dynamically update the Live Account email to match for realism
+                const emailName = savedName.toLowerCase().replace(/\s+/g, '');
+                document.getElementById('liveAccountEmail').innerText = emailName + "@gmail.com";
+            }
+        };
+
+        let isSecretVisible = false;
+        function toggleSecret() {
+            const display = document.getElementById('secretKeyDisplay');
+            display.innerText = isSecretVisible ? "••••••••••••••••••••••••••••••••" : "EM7X_vQp9zL2K4mN8rJ5tW3bS6hG1xY4aV0c_EXAMPLE_SECRET_KEY";
+            isSecretVisible = !isSecretVisible;
+        }
+
+        function copyToClipboard(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => { alert("Copied to clipboard!"); });
+        }
+    </script>
+</body>
+</html>

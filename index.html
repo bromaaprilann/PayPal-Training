@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Simulation</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #003087;
+            margin-bottom: 30px;
+            display: block;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #cbd2d6;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .btn-login {
+            width: 100%;
+            background-color: #0070ba;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        #error-message {
+            color: #d93025;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none; /* Hidden by default */
+        }
+        .training-banner {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-top: 25px;
+            border: 1px solid #ffeeba;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span class="logo">Paypal</span>
+        
+        <form id="loginForm">
+            <input type="text" id="email" placeholder="Email or mobile number" required>
+            <input type="password" id="password" placeholder="Enter your password" required>
+            
+            <div id="error-message">Invalid email or password. Please try again.</div>
+            
+            <button type="submit" class="btn-login">Log In</button>
+        </form>
+
+        <div class="training-banner">
+            <strong>⚠️ TRAINING MODE</strong><br>
+            Use: paypaltraining@gmail.com / 123
+        </div>
+    </div>
+
+    <script>
+        // This is the "Brain" of the page
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('error-message');
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stops the page from refreshing
+
+            const emailInput = document.getElementById('email').value;
+            const passwordInput = document.getElementById('password').value;
+
+            // Check if the input matches your requirements
+            if (emailInput === 'paypaltraining@gmail.com' && passwordInput === '123') {
+                alert('Success! You are now being routed to the next page.');
+                window.location.href = "dashboard.html"; // Change this to your "Success" page
+            } else {
+                // Show the red error message if they get it wrong
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+</html>
