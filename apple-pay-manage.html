@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Apple Pay Management</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+        body, html { height: 100vh; width: 100vw; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fff; color: #001c3d; }
+        .header { height: 80px; display: flex; align-items: center; padding: 0 40px; background: #fff; }
+        .container { padding: 40px 80px; max-width: 1400px; margin: 0 auto; }
+        .breadcrumb { display: flex; align-items: center; gap: 8px; color: #0070ba; text-decoration: none; font-size: 14px; font-weight: bold; margin-bottom: 30px; }
+        .title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 50px; }
+        .title-row h1 { font-size: 36px; font-weight: 500; color: #000; }
+        .btn-black { background: #000; color: #fff; padding: 12px 28px; border-radius: 30px; border: none; font-weight: bold; cursor: pointer; font-size: 15px; }
+        .table-container { width: 100%; border: 1px solid #eeeeee; border-radius: 4px; overflow: hidden; }
+        .table-header { background: #fafafa; padding: 18px 25px; font-size: 14px; font-weight: bold; color: #6c7378; border-bottom: 1px solid #eeeeee; }
+        .empty-state { padding: 80px 20px; text-align: center; color: #6c7378; font-size: 16px; background: #fff; }
+        .domain-row { display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; background: #fff; border-bottom: 1px solid #f8f8f8; }
+        .domain-text { color: #000; font-size: 15px; }
+        .remove-link { color: #0070ba; text-decoration: none; font-weight: bold; font-size: 14px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header class="header"></header>
+    <div class="container">
+        <a href="app-details.html" class="breadcrumb">← Back to payment methods</a>
+        <div class="title-row">
+            <h1>Apple Pay</h1>
+            <button class="btn-black" onclick="location.href='apple-pay-register.html'">Add Domain</button>
+        </div>
+        <div class="table-container">
+            <div class="table-header">Domains registered with Apple Pay</div>
+            <div id="tableContent">
+                <div class="empty-state">Add a domain to start accepting Apple Pay.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const registeredDomain = sessionStorage.getItem('registeredDomain');
+            if (registeredDomain) {
+                document.getElementById('tableContent').innerHTML = `
+                    <div class="domain-row">
+                        <span class="domain-text">${registeredDomain}</span>
+                        <a onclick="removeDomain()" class="remove-link">Remove</a>
+                    </div>
+                `;
+            }
+        };
+
+        function removeDomain() {
+            if(confirm("Are you sure you want to remove this domain?")) {
+                sessionStorage.removeItem('registeredDomain');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
